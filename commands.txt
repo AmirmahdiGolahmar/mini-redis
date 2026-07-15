@@ -1,0 +1,58 @@
+# ==============================================================================
+#  commands.txt  ---  Sample input for the Simplified Redis Clone
+#
+#  Run with:   ./redis_clone < commands.txt
+#  (Lines starting with # are shown here for explanation only -- the program
+#   does not skip comments, so if you want to keep them, strip them first:
+#   grep -v '^#' commands.txt | ./redis_clone)
+# ==============================================================================
+
+# --- Section 1: Basic Commands ----------------------------------------------
+SET name Armin
+SET age 22
+GET name
+GET missing
+EXISTS name
+EXISTS score
+DEL age
+EXISTS age
+
+# --- Section 2: Expiration ---------------------------------------------------
+SET token abc123
+EXPIRE token 60
+TTL token
+TTL name
+TTL nosuchkey
+
+# --- Section 3: Lists ---------------------------------------------------------
+LPUSH numbers 10
+LPUSH numbers 20
+RPUSH numbers 30
+LRANGE numbers 0 2
+LPOP numbers
+RPOP numbers
+LRANGE numbers 0 5
+
+# --- Section 4: Sorted Sets ----------------------------------------------------
+ZADD leaderboard 120 Ali
+ZADD leaderboard 90 Sara
+ZADD leaderboard 150 Reza
+ZSCORE leaderboard Ali
+ZRANK leaderboard Sara
+ZRANK leaderboard Ali
+ZRANK leaderboard Reza
+ZREM leaderboard Sara
+ZRANK leaderboard Sara
+
+# --- Section 5: Graph -----------------------------------------------------------
+GCREATE roads
+GADDNODE roads Tehran
+GADDNODE roads Karaj
+GADDEDGE roads Tehran Karaj 35
+GADDEDGE roads Karaj Qazvin 110
+GADDEDGE roads Tehran Qom 150
+GCONNECTED roads Tehran Karaj
+GCONNECTED roads Tehran Qazvin
+GCONNECTED roads Qazvin Qom
+GCONNECTED roads Tehran Nowhere
+GMST roads
