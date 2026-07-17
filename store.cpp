@@ -1,12 +1,5 @@
-// ============================================================================
-//  store.cpp  ---  The data engine
-//
-//  Everything except the command-line loop lives here: the from-scratch string
-//  helpers, the hash table (Sections 1-2 with lazy expiration), and the list
-//  type (Section 3). Constraints: no ready-made data structures; only I/O
-//  (std::cout for list output) and memory management (new/delete) come from the
-//  standard library. String compare/copy and text->int are hand-written.
-// ============================================================================
+//  store.cpp
+
 #include "store_internal.h"
 #include <iostream>
 #include <ctime>
