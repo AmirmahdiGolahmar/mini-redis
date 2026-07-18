@@ -23,7 +23,6 @@ per set of tokens, and writes results to **stdout**.
 | `store.cpp`         | Hash table + lazy expiration (Sections 1–2) and the List type (Section 3) |
 | `zset.cpp`          | Sorted set: skip list + hash table (Section 4)                   |
 | `graph.cpp`         | Graph: adjacency lists + Union-Find + Kruskal's MST (Section 5)  |
-| `test_redis_clone.sh` | Test harness — builds the binary (if needed) and runs 28 checks |
 | `commands.txt`      | Sample input covering all 20 commands                            |
 
 All four `.cpp` files must be compiled together; the two `.h` files are
@@ -50,17 +49,6 @@ g++ -O2 -Wall -Wextra -std=c++17 main.cpp store.cpp zset.cpp graph.cpp -o redis_
 ./redis_clone < commands.txt      # feed a file of commands
 printf 'SET a 1\nGET a\n' | ./redis_clone   # pipe commands directly
 ```
-
-## Test
-
-```bash
-chmod +x test_redis_clone.sh
-./test_redis_clone.sh
-```
-
-Builds `redis_clone` automatically if it isn't present, then runs 28 test
-cases covering every command (including the spec's own worked examples) and
-prints `PASS`/`FAIL` per case. Exits `0` if all pass, `1` otherwise.
 
 ---
 
