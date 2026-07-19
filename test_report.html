@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>redis_clone :: test report</title>
+<style>
+  :root {
+    --bg:        #1B1E27;
+    --bg-card:   #232733;
+    --border:    #323848;
+    --text:      #E8E6E1;
+    --text-dim:  #8B93A7;
+    --pass:      #5FC9A8;
+    --fail:      #E2725B;
+    --accent:    #D9A441;
+    --font: ui-monospace, "JetBrains Mono", "IBM Plex Mono", "Fira Code",
+            Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font); font-size: 14px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+  a { color: inherit; }
+
+  header .eyebrow {
+    color: var(--accent); letter-spacing: 0.12em; font-size: 12px;
+    font-weight: 700; text-transform: uppercase;
+  }
+  header h1 {
+    margin: 8px 0 4px; font-size: 26px; font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header .meta { color: var(--text-dim); font-size: 12.5px; }
+
+  .hero {
+    margin: 40px 0 48px; padding: 28px; border: 1px solid var(--border);
+    border-radius: 10px; background: var(--bg-card);
+  }
+  .hero-stat { display: flex; align-items: baseline; gap: 14px; }
+  .hero-stat .big {
+    font-size: 48px; font-weight: 700;
+    color: var(--pass);
+  }
+  .hero-stat .pct { color: var(--text-dim); font-size: 15px; }
+  .bar {
+    margin-top: 14px; height: 6px; border-radius: 3px; background: var(--border);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; width: 100.00%;
+    background: var(--pass);
+  }
+
+  .buckets { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+  .buckets-label {
+    color: var(--text-dim); font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .bucket-row { display: flex; align-items: center; gap: 10px; margin: 7px 0; }
+  .bucket-label { color: var(--accent); font-size: 11px; width: 26px; flex: none; }
+  .chain { display: flex; align-items: center; flex-wrap: wrap; }
+  .node {
+    width: 12px; height: 12px; border-radius: 3px; flex: none;
+    display: inline-block;
+  }
+  .node-pass { background: var(--pass); }
+  .node-fail { background: var(--fail); box-shadow: 0 0 0 2px rgba(226,114,91,0.25); }
+  .link { width: 9px; height: 2px; background: var(--border); flex: none; }
+
+  .ledger {
+    margin: 20px 0; border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden; background: var(--bg-card);
+  }
+  .ledger-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+  }
+  .ledger-head h2 { margin: 0; font-size: 14.5px; font-weight: 700; }
+  .ledger-count { color: var(--text-dim); font-size: 12.5px; }
+
+  .row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 18px; border-bottom: 1px solid var(--border);
+  }
+  .row:last-child { border-bottom: none; }
+  .row-icon { width: 14px; flex: none; font-weight: 700; }
+  .row.pass .row-icon { color: var(--pass); }
+  .row.fail .row-icon { color: var(--fail); }
+  .row-name { flex: 1; }
+  .row.fail .row-name { color: var(--fail); }
+  .row-dur { color: var(--text-dim); font-size: 12px; flex: none; }
+
+  .diff {
+    margin: 0 18px 12px 44px; padding: 10px 12px; border-radius: 6px;
+    background: rgba(0,0,0,0.22); border: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+  .diff-line { white-space: pre-wrap; word-break: break-word; }
+  .diff-exp { color: var(--pass); }
+  .diff-act { color: var(--fail); }
+
+  footer {
+    margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border);
+    color: var(--text-dim); font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">redis_clone // test report</div>
+    <h1>Hash-table ledger</h1>
+    <div class="meta">binary: ./redis_clone &nbsp;·&nbsp; generated 2026-07-19 12:32:04</div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-stat">
+      <span class="big">28/28</span>
+      <span class="pct">100.0% passed</span>
+    </div>
+    <div class="bar"><div class="bar-fill"></div></div>
+
+    <div class="buckets">
+      <div class="buckets-label">buckets (one row per section, one node per test — chained, like the store itself)</div>
+      <div class="bucket-row"><span class="bucket-label">B0</span><div class="chain"><span class="node node-pass" title="SET+GET basic"></span><span class="link"></span><span class="node node-pass" title="GET on missing key -&gt; NULL"></span><span class="link"></span><span class="node node-pass" title="EXISTS true/false"></span><span class="link"></span><span class="node node-pass" title="DEL removes key; missing DEL is silent no-op"></span><span class="link"></span><span class="node node-pass" title="SET overwrites existing value"></span></div></div><div class="bucket-row"><span class="bucket-label">B1</span><div class="chain"><span class="node node-pass" title="TTL on missing key -&gt; -2"></span><span class="link"></span><span class="node node-pass" title="TTL on key with no expiry -&gt; -1"></span><span class="link"></span><span class="node node-pass" title="EXPIRE sets TTL; reading TTL repeatedly does not shorten it"></span><span class="link"></span><span class="node node-pass" title="EXPIRE on a missing key must NOT create it"></span><span class="link"></span><span class="node node-pass" title="Real-time self-expiry (sleep 2s)"></span></div></div><div class="bucket-row"><span class="bucket-label">B2</span><div class="chain"><span class="node node-pass" title="LPUSH prepends (spec &#x27;numbers&#x27; example)"></span><span class="link"></span><span class="node node-pass" title="RPUSH appends (spec &#x27;numbers&#x27; example continued)"></span><span class="link"></span><span class="node node-pass" title="LPOP / RPOP remove from correct ends"></span><span class="link"></span><span class="node node-pass" title="LPOP/RPOP on missing key -&gt; NULL; empty list still EXISTS"></span><span class="link"></span><span class="node node-pass" title="LRANGE on missing key prints a blank line"></span></div></div><div class="bucket-row"><span class="bucket-label">B3</span><div class="chain"><span class="node node-pass" title="ZADD + ZSCORE + ZRANK (spec &#x27;leaderboard&#x27; example)"></span><span class="link"></span><span class="node node-pass" title="ZADD on existing member updates score, returns 0, repositions rank"></span><span class="link"></span><span class="node node-pass" title="ZREM returns 1/0; removed member -&gt; NULL score/rank"></span></div></div><div class="bucket-row"><span class="bucket-label">B4</span><div class="chain"><span class="node node-pass" title="GCONNECTED (spec &#x27;roads&#x27; example, incl. unknown node -&gt; 0)"></span><span class="link"></span><span class="node node-pass" title="GADDEDGE auto-creates missing endpoints (Qazvin/Qom never GADDNODE&#x27;d)"></span><span class="link"></span><span class="node node-pass" title="GADDNODE is idempotent (no duplicate creation)"></span><span class="link"></span><span class="node node-pass" title="GMST on a tree = sum of all edge weights (spec &#x27;roads&#x27; example)"></span><span class="link"></span><span class="node node-pass" title="GMST excludes the heaviest redundant edge in a cycle"></span><span class="link"></span><span class="node node-pass" title="GMST sums per-component MSTs on a disconnected graph"></span><span class="link"></span><span class="node node-pass" title="GCONNECTED / GMST on a missing graph -&gt; safe defaults (0)"></span></div></div><div class="bucket-row"><span class="bucket-label">B5</span><div class="chain"><span class="node node-pass" title="A key&#x27;s type is enforced: wrong-type ops are safe no-ops"></span><span class="link"></span><span class="node node-pass" title="Lists inherit TTL (no list-specific expiry code)"></span><span class="link"></span><span class="node node-pass" title="Sorted sets inherit TTL (no zset-specific expiry code)"></span></div></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="ledger"><div class="ledger-head"><h2>Section 1: Basic Commands (SET / GET / DEL / EXISTS)</h2><span class="ledger-count">5/5</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">SET+GET basic</span><span class="row-dur">1207.6ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">GET on missing key -&gt; NULL</span><span class="row-dur">22.2ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">EXISTS true/false</span><span class="row-dur">19.3ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">DEL removes key; missing DEL is silent no-op</span><span class="row-dur">23.5ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">SET overwrites existing value</span><span class="row-dur">21.3ms</span></div></section><section class="ledger"><div class="ledger-head"><h2>Section 2: Expiration (EXPIRE / TTL)</h2><span class="ledger-count">5/5</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">TTL on missing key -&gt; -2</span><span class="row-dur">20.8ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">TTL on key with no expiry -&gt; -1</span><span class="row-dur">19.6ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">EXPIRE sets TTL; reading TTL repeatedly does not shorten it</span><span class="row-dur">21.1ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">EXPIRE on a missing key must NOT create it</span><span class="row-dur">17.4ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">Real-time self-expiry (sleep 2s)</span><span class="row-dur">2012.4ms</span></div></section><section class="ledger"><div class="ledger-head"><h2>Section 3: Lists (LPUSH / RPUSH / LPOP / RPOP / LRANGE)</h2><span class="ledger-count">5/5</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">LPUSH prepends (spec &#x27;numbers&#x27; example)</span><span class="row-dur">41.9ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">RPUSH appends (spec &#x27;numbers&#x27; example continued)</span><span class="row-dur">46.1ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">LPOP / RPOP remove from correct ends</span><span class="row-dur">43.2ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">LPOP/RPOP on missing key -&gt; NULL; empty list still EXISTS</span><span class="row-dur">38.6ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">LRANGE on missing key prints a blank line</span><span class="row-dur">35.4ms</span></div></section><section class="ledger"><div class="ledger-head"><h2>Section 4: Sorted Sets (ZADD / ZREM / ZSCORE / ZRANK)</h2><span class="ledger-count">3/3</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">ZADD + ZSCORE + ZRANK (spec &#x27;leaderboard&#x27; example)</span><span class="row-dur">32.5ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">ZADD on existing member updates score, returns 0, repositions rank</span><span class="row-dur">25.4ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">ZREM returns 1/0; removed member -&gt; NULL score/rank</span><span class="row-dur">33.9ms</span></div></section><section class="ledger"><div class="ledger-head"><h2>Section 5: Graph (GCREATE / GADDNODE / GADDEDGE / GCONNECTED / GMST)</h2><span class="ledger-count">7/7</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">GCONNECTED (spec &#x27;roads&#x27; example, incl. unknown node -&gt; 0)</span><span class="row-dur">22.0ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">GADDEDGE auto-creates missing endpoints (Qazvin/Qom never GADDNODE&#x27;d)</span><span class="row-dur">27.0ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">GADDNODE is idempotent (no duplicate creation)</span><span class="row-dur">26.6ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">GMST on a tree = sum of all edge weights (spec &#x27;roads&#x27; example)</span><span class="row-dur">22.0ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">GMST excludes the heaviest redundant edge in a cycle</span><span class="row-dur">25.1ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">GMST sums per-component MSTs on a disconnected graph</span><span class="row-dur">27.6ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">GCONNECTED / GMST on a missing graph -&gt; safe defaults (0)</span><span class="row-dur">26.2ms</span></div></section><section class="ledger"><div class="ledger-head"><h2>Cross-cutting: type safety across all value types + TTL inheritance</h2><span class="ledger-count">3/3</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">A key&#x27;s type is enforced: wrong-type ops are safe no-ops</span><span class="row-dur">23.6ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">Lists inherit TTL (no list-specific expiry code)</span><span class="row-dur">2017.8ms</span></div><div class="row pass"><span class="row-icon">✓</span><span class="row-name">Sorted sets inherit TTL (no zset-specific expiry code)</span><span class="row-dur">2017.3ms</span></div></section>
+  </main>
+
+  <footer>
+    Generated by test_redis_clone.py. Re-run anytime with:
+    <code>python3 test_redis_clone.py</code>
+  </footer>
+
+</div>
+</body>
+</html>
